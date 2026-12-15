@@ -193,13 +193,16 @@ const fail=m=>{app.innerHTML="<h1>🎄 Kerst Quiz</h1><p>"+m+"</p>"};
   if(!G.epoch)G.epoch=1;P=Object.values(PL);
   JOINURL=location.origin+location.pathname+"?j="+hid;
   const t=setTimeout(()=>{if(!ready)fail("Geen verbinding met de PeerJS-server. Controleer je internet.")},10000);
+  const start=()=>{
+  try{peer&&peer.destroy()}catch(e){}
   peer=new Peer(hid);
   peer.on("open",()=>{ready=true;clearTimeout(t);render()});
   peer.on("disconnected",()=>{try{peer.reconnect()}catch(e){}});
-  peer.on("error",e=>{if(e.type==="unavailable-id")fail("Deze quiz is al geopend in een ander tabblad of apparaat. Sluit dat eerst, wacht 30 seconden en ververs.");else if(e.type!=="peer-unavailable")console.log(e)});
+  peer.on("error",e=>{if(e.type==="unavailable-id"){ready=false;fail("Even geduld, de vorige verbinding wordt nog opgeruimd. Dit herstelt zichzelf binnen een minuut. (Staat de quiz nog open in een ander tabblad? Sluit die dan.)");setTimeout(start,5000)}else if(e.type!=="peer-unavailable")fail("Verbindingsprobleem met de PeerJS-server ("+e.type+"). Ververs de pagina of probeer een ander netwerk.")});
   peer.on("connection",c=>{conns.add(c);c.on("open",()=>c.send(snap()));
    c.on("data",m=>{if(m&&m.t==="player"&&typeof m.id==="string"&&m.id.length<=40&&(PL[m.id]||Object.keys(PL).length<300)){PL[m.id]={id:m.id,name:String(m.name||"?").slice(0,16),ans:m.ans&&typeof m.ans==="object"?m.ans:{}};P=Object.values(PL);hostSave();broadcast();render()}});
    c.on("close",()=>conns.delete(c));c.on("error",()=>conns.delete(c))});
+  };start();
  }else{
   const connect=()=>{conn=peer.connect(J,{reliable:true});
    conn.on("open",()=>{if(me)save()});
@@ -210,8 +213,8 @@ const fail=m=>{app.innerHTML="<h1>🎄 Kerst Quiz</h1><p>"+m+"</p>"};
   peer=new Peer();
   peer.on("open",connect);
   peer.on("disconnected",()=>{try{peer.reconnect()}catch(e){}});
-  peer.on("error",e=>{if(e.type==="peer-unavailable"){if(!ready)fail("Quiz niet gevonden. Vraag de spelleider of die de quiz open heeft staan…");setTimeout(()=>{if(peer.open)connect()},3000)}});
-  setTimeout(()=>{if(!ready)fail("Verbinden duurt lang. Controleer je internet en de QR-code.")},12000);
+  peer.on("error",e=>{if(e.type==="peer-unavailable"){if(!ready)fail("Quiz niet gevonden. Staat het spelleiderscherm open? Ik blijf het proberen…");setTimeout(()=>{if(peer.open)connect()},3000)}else if(!ready)fail("Verbindingsfout ("+e.type+"). Lukt het niet op wifi, probeer dan 4G (of andersom).")});
+  setTimeout(()=>{if(!ready)fail("Verbinden lukt niet. Staat het spelleiderscherm open? Probeer wifi uit en 4G aan (of andersom).")},12000);
  }
 })();
 </script>
