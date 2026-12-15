@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Kerst Quiz</title>
+<meta name="claude:search" content="Een Kahoot-achtige kerstquiz met 76 meerkeuzevragen over GIS, kerst en collega's. De spelleider bedient het spel op groot scherm, spelers doen mee via een QR-code op hun telefoon. Punten gaan op snelheid en juistheid, met tussenstand en eindstand.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#0f2a1f;--fg:#fff;--card:#1c4330;--mut:#b7d3c4;--a:#e21b3c;--b:#1368ce;--c:#d89e00;--d:#26890c;--gold:#ffd24a}
+@media(prefers-color-scheme:dark){:root{--bg:#0f2a1f}}
+:root[data-theme="light"]{--bg:#0f2a1f}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center}
+#app{max-width:1000px;margin:0 auto;padding:16px}
+h1{font-size:2.2rem;margin:.3em 0}h2{margin:.4em 0}
+.card{background:var(--card);border-radius:14px;padding:16px;margin:12px 0}
+button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:14px 22px;background:var(--gold);color:#222;cursor:pointer}
+button.sec{background:#ffffff22;color:#fff;font-weight:600;padding:10px 14px}
+input{font:inherit;padding:14px;border-radius:10px;border:0;width:100%;max-width:340px;text-align:center}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{border-radius:12px;padding:18px 12px;font-weight:700;font-size:1.15rem;min-height:84px;display:flex;align-items:center;gap:10px;text-align:left;color:#fff;border:0}
+.o0{background:var(--a)}.o1{background:var(--b)}.o2{background:var(--c)}.o3{background:var(--d)}
+.opt.dim{opacity:.3}.opt.ok{outline:5px solid #fff}
+.q{font-size:1.7rem;font-weight:800;margin:14px 0}
+.bar{height:12px;border-radius:6px;background:#ffffff22;overflow:hidden}.bar i{display:block;height:100%;background:var(--gold);width:100%}
+.big{font-size:3rem;font-weight:900}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.chips span{background:#ffffff22;border-radius:20px;padding:6px 14px}
+.row{display:flex;justify-content:space-between;gap:10px;background:#ffffff18;border-radius:10px;padding:10px 16px;margin:6px 0;font-weight:700}
+.row.me{background:var(--gold);color:#222}
+.mut{color:var(--mut)}
+#qr{display:inline-block;background:#fff;padding:12px;border-radius:12px}
+.host{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;align-items:center;margin:10px 0}
+.host input{width:90px;padding:9px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.q{font-size:1.3rem}}
+</style>
+</head>
+<body>
+<div id="app"><h1>🎄 Kerst Quiz</h1><p class="mut">Verbinden…</p></div>
+<script src="qr.js"></script>
+<script src="peerjs.min.js"></script>
+<script>
+const RAW=`In welk land ontstond de traditie van de kerstboom zoals we die nu kennen?|Zweden|Italië|Canada|Duitsland|3|20
+Welke EPSG-code hoort bij RD New?|28992|4326|3857|25831|0|60
+Welke plant hangt men traditioneel op om eronder te zoenen?|Maretak|Hulst|Rozemarijn|Klimop|0|20
+Wat betekent een SRID in een ruimtelijke database?|Unieke feature-ID|Versienummer van de database|Resolutie van een raster|Identificatie van ruimtelijk referentiesysteem|3|60
+Welk dier kan achteruit vliegen?|Albatros|Struisvogel|Kolibrie|Pinguïn|2|20
+Welke ruimtelijke index wordt vaak gebruikt in PostGIS?|Bitmap op kleur|Hash op naam|GiST|B-tree op tekst|2|60
+Hoeveel rendieren trekken de slee in het gedicht uit 1823?|7|8|12|9|1|20
+Wat doet ST_Intersects in PostGIS?|Reprojecteert een laag|Test of geometrieën elkaar raken of overlappen|Berekent altijd de afstand|Repareert alle polygonen|1|60
+Welke collega is dit? Mijn vaders tweede naam is mijn eerste naam. Mijn vaders eerste naam is mijn tweede naam|Jesse|Danique|Alex|Mareille|2|30
+In welk jaar verscheen het liedje Rudolph the Red-Nosed Reindeer?|1949|1959|1939|1969|0|20
+Wat is de Engelse naam voor tweede kerstdag?|Santa Day|Boxing Day|Christmas Eve|Winter Day|1|20
+Wat doet ST_Transform met een geometrie?|Alleen CRS-label wijzigen|Geometrie vereenvoudigen|Coördinaten omrekenen naar ander CRS|Nullwaarden verwijderen|2|60
+Welk land geeft jaarlijks de kerstboom op Trafalgar Square cadeau?|IJsland|Finland|Noorwegen|Denemarken|2|20
+Welke functie wijzigt alleen de SRID-metadata zonder coördinaten te transformeren?|ST_SetSRID|ST_Transform|ST_Buffer|ST_Union|0|60
+Wat is het kleinste priemgetal?|2|1|0|3|0|20
+Wat betekent een self-intersection bij een polygoon?|De grens kruist zichzelf|De polygoon bevat een gat|De laag heeft een verkeerde naam|Twee polygonen raken elkaar|0|60
+Wat betekent het Latijnse woord adventus?|Komst|Winter|Licht|Vrede|0|20
+Wat is het verschil tussen clip en intersect bij overlay?|Intersect behoudt attributen van beide inputs|Clip herprojecteert altijd|Clip verwijdert alle attributen|Intersect maakt alleen punten|0|60
+Wie van onze collega’s is geboren op dezelfde dag als zijn of haar overgrootmoeder?|Frank|Ellis|Mareille|Danique|0|30
+Welke specerij zit meestal in glühwein?|Dille|Basilicum|Kaneel|Kerrie|2|20
+Welke componist schreef de muziek van het ballet De Notenkraker?|Vivaldi|Beethoven|Tsjaikovski|Mozart|2|20
+Wat is een multipart-geometrie?|Een raster met meerdere banden|Eén feature met meerdere losse delen|Meerdere rijen met dezelfde naam|Een lijn zonder vertices|1|60
+In welke stad speelt Home Alone 2 zich grotendeels af?|Seattle|Chicago|Boston|New York|3|20
+Wat betekent NoData in een raster?|De maximale celwaarde|Geen geldige waarde op die cel|Altijd hoogte nul|De gemiddelde celwaarde|1|60
+Wat is de hoofdstad van Australië?|Perth|Melbourne|Canberra|Sydney|2|20
+Wat is een veelvoorkomend gevolg van rasterresampling met nearest neighbor?|Alleen randen blijven bestaan|Alle waarden worden gemiddeld|Resolutie wordt altijd hoger|Originele klassewaarden blijven behouden|3|60
+Hoe heet de groene kerstfiguur die kerst wil stelen?|Yoda|Shrek|Groot|De Grinch|3|20
+Welke resampling past vaak beter bij continue hoogtedata?|Majority voor klassen|Bilinear|Nearest neighbor voor categorieën|Random|1|60
+Wie van onze collega’s heeft vroeger op volksdansen gezeten?|Frank|Jesse|Danique|Alex|1|30
+Op welke datum is kerstavond?|24 december|25 december|26 december|23 december|0|20
+Wat is traditioneel de hoofdkleur van de bessen van hulst?|Zwart|Blauw|Paars|Rood|3|20
+Wat is een TIN?|Triangulated Irregular Network|Topological Index Number|Tile Interpolation Namespace|Terrain Image Node|0|60
+Welke kersthit werd uitgebracht door Wham! in 1984?|Jingle Bell Rock|White Christmas|Last Christmas|Happy Xmas (War Is Over)|2|20
+Wat geeft een flow accumulation raster weer?|Hoeveel bovenstroomse cellen afwateren naar een cel|De gemiddelde neerslag per jaar|De richting van het noorden|De afstand tot een gemaal|0|60
+Hoeveel harten heeft een octopus?|3|2|4|1|0|20
+Wat doet een sink fill bij hydrologische rasteranalyse?|Vult ontbrekende attributen|Verwijdert kleine depressies in hoogtemodel|Verhoogt de rasterresolutie|Converteert punten naar lijnen|1|60
+Wat staat traditioneel boven op veel kerstbomen?|Een sneeuwpop|Een krans|Een klok|Een ster|3|20
+Wat betekent een geodetische afstand?|Afstand berekend op het aardoppervlak|Afstand tussen rastercellen|Altijd de rechte afstand in RD|Afstand langs een wegennet|0|60
+Wie van onze collega’s is in 21 landen geweest (en in 3 gewoond)?|Alex|Frank|Ellis|Jesse|2|30
+In welk land is KFC met kerst een populaire traditie?|Japan|Zweden|Italië|Canada|0|30
+Welke kerstplant heeft de wetenschappelijke naam Euphorbia pulcherrima?|Kerstster|Maretak|Hulst|Amaryllis|0|30
+Wat is het primaire doel van een datumtransformatie?|Attributen sorteren|Een shapefile comprimeren|Een symbool aanpassen|Verschillen tussen geodetische datums corrigeren|3|60
+Hoe heet de hoofdpersoon in A Christmas Carol?|Willy Wonka|Sherlock Holmes|Ebenezer Scrooge|Oliver Twist|2|30
+Welke eigenschap is belangrijk voor topologisch correcte aangrenzende peilgebieden?|Alle grenzen zijn cirkels|Iedere polygoon heeft dezelfde oppervlakte|Geen ongewenste overlap of gaten|Iedere feature heeft één vertex|2|60
+Welke taal heeft het woord karaoke voortgebracht?|Japans|Chinees|Thais|Koreaans|0|20
+Welke FME-transformer splitst multipart geometrie in losse onderdelen?|Sorter|Aggregator|Deaggregator|Tester|2|60
+Wie schreef A Christmas Carol?|Oscar Wilde|Mark Twain|Jane Austen|Charles Dickens|3|30
+Welke FME-transformer filtert features op een voorwaarde?|Logger|Tester|Creator|GeometryReplacer|1|60
+Wie heeft vroeger op ballet gezeten van onze collega’s?|Jesse|Mareille|Ellis|Frank|2|30
+In welk jaar verscheen A Christmas Carol?|1901|1812|1843|1776|2|30
+Welk land wordt vaak verbonden aan de traditie van de julbock, de kerstbok?|Ierland|Portugal|Zweden|Griekenland|2|30
+Welke FME-transformer koppelt tabellen op sleutelwaarden?|FeatureJoiner|Bufferer|RasterCellCoercer|Clipper|0|60
+Wat is de oorspronkelijke taal van Stille Nacht?|Duits|Frans|Engels|Latijn|0|30
+Wat is het voordeel van een spatial index bij veel ruimtelijke zoekacties?|De projectie verandert automatisch|Minder geometrieën hoeven volledig getest te worden|Alle nullwaarden verdwijnen|De geometrie wordt nauwkeuriger|1|60
+Wat doet een dissolve van polygonen op attribuut?|Verandert polygonen in punten|Verwijdert alle records|Vertaalt attribuutnamen|Voegt grenzen samen binnen groepen|3|60
+Welke EPSG-code hoort bij Web Mercator?|28992|3035|4326|3857|3|60
+In welk jaar werd Stille Nacht voor het eerst uitgevoerd?|1848|1818|1776|1900|1|30
+Wat is een belangrijk nadeel van Web Mercator voor oppervlakteberekening?|Het heeft geen coördinaten|Geen ondersteuning voor tiles|Oppervlaktevervorming neemt toe met breedtegraad|Alle afstanden zijn exact|2|60
+Welke geometrie ontstaat bij ST_Centroid van een polygoon?|Punt|Lijn|Multipatch|Raster|0|60
+Welke datum is Driekoningen?|2 februari|24 december|6 januari|31 december|2|30
+Hoe heet de kerstman in Finland vaak?|Père Noël|Joulupukki|Sinterklaas|Ded Moroz|1|30
+Welke PostGIS-functie levert een punt gegarandeerd binnen een geldige polygoon?|ST_Envelope|ST_Boundary|ST_PointOnSurface|ST_Centroid|2|60
+Wat is panettone?|Franse kaas|Spaanse soep|Italiaans kerstbrood|Duitse worst|2|30
+Wie van onze collega’s heeft met zeekoeien en walvishaaien gezwommen?|Danique|Ellis|Mareille|Jesse|0|30
+Wat is bij een left join het resultaat voor records zonder match rechts?|Linkerrecord verdwijnt|Linkerrecord blijft met NULL rechts|Er ontstaat altijd een duplicaat|De query stopt met fout|1|60
+Wat is een veelvoorkomende oorzaak van dubbele features na een join?|Een ontbrekende legenda|Meerdere matches op dezelfde sleutel|Een lage schermresolutie|Een geografisch CRS|1|60
+Wat doet de FME-transformer GeometryValidator?|Wijzigt alle CRS-codes|Verwijdert alle attributen|Controleert geometrie op geldigheidsproblemen|Maakt een basemap|2|60
+Welke film speelt zich af rond een treinreis naar de Noordpool?|The Polar Express|The Holiday|Elf|Frozen|0|30
+Welk land heeft de stad Rovaniemi, bekend als woonplaats van de kerstman?|Estland|IJsland|Noorwegen|Finland|3|30
+Welke kleur hebben de bloemen van een klassieke kerstster meestal?|Zwart|Paars|Blauw|Rood|3|30
+Wie van onze collega’s kan alle letters van het alfabet binnen een halve seconde opnoemen?|Alex|Jesse|Ellis|Frank|0|30
+Hoeveel geesten bezoeken Scrooge in A Christmas Carol, inclusief Marley?|4|3|5|2|0|30
+Wie speelt Kevin in Home Alone?|Macaulay Culkin|Haley Joel Osment|Daniel Radcliffe|Jake Lloyd|0|20
+Welk drankmerk maakte de rode kerstman wereldberoemd in zijn reclames?|Coca-Cola|Pepsi|Fanta|Heineken|0|20
+Hoeveel dagen telt het lied The Twelve Days of Christmas?|12|10|7|25|0|20
+Wie is collega van het jaar?|Iedereen natuurlijk!|Iedereen natuurlijk!|Iedereen natuurlijk!|Iedereen natuurlijk!|4|30`;
+const Q=RAW.split("\n").map(l=>{const p=l.split("|");return{q:p[0],o:p.slice(1,5),c:+p[5],t:+p[6]}});
+const SYM=["▲","◆","●","■"],L="ABCD";
+const $=s=>document.querySelector(s),app=$("#app");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let db,isHost=false,G={phase:"lobby",q:0,startedAt:0},P=[],me=null,myName="",loaded=false,localStart=0,lastKey="",ready=false;
+let myId;try{myId=localStorage.getItem("kq_id")||("p"+Math.random().toString(36).slice(2,10));localStorage.setItem("kq_id",myId)}catch(e){myId="p"+Math.random().toString(36).slice(2,10)}
+const pts=(p,i)=>{const a=p.ans&&p.ans[i];if(!a)return 0;const t=Q[i].t*1000;return(Q[i].c===4||a[0]===Q[i].c)?Math.round(500+500*(1-Math.min(a[1],t)/t)):0};
+const upto=()=>G.phase==="question"?G.q-1:G.q;
+const total=p=>{let s=0;for(let i=0;i<=upto();i++)s+=pts(p,i);return s};
+const board=()=>P.map(p=>({...p,s:total(p)})).sort((a,b)=>b.s-a.s);
+const J=new URLSearchParams(location.search).get("j")||"";isHost=!J;
+let PL={},conns=new Set(),conn=null,peer=null,JOINURL="";
+const snap=()=>({game:G,players:Object.values(PL)});
+const broadcast=()=>conns.forEach(c=>{try{c.open&&c.send(snap())}catch(e){}});
+const hostSave=()=>{try{localStorage.setItem("kq_host",JSON.stringify({game:G,players:PL}))}catch(e){}};
+const setG=o=>{G={...G,...o};hostSave();broadcast();render()};
+function rows(list,n){return list.slice(0,n).map((p,i)=>`<div class="row${p.id===myId&&!isHost?" me":""}"><span>${i+1}. ${esc(p.name)}</span><span>${p.s}</span></div>`).join("")}
+function render(){
+ if(!ready){return}
+ const q=Q[G.q],ph=G.phase;
+ if(isHost){
+  let h="";const answered=P.filter(p=>p.ans&&p.ans[G.q]).length;
+  if(ph==="lobby"){
+   h=`<h1>🎄 Kerst Quiz</h1><div class="card"><p>Scan de QR-code en doe mee!</p><div id="qr"></div>
+   <p><input id="url" style="max-width:100%" value="${esc(JOINURL)}"></p>
+   <p class="mut">Collega’s hebben internet nodig (wifi of 4G/5G). Laat dit scherm open staan tijdens de quiz.</p></div>
+   <div class="big">${P.length}</div><p class="mut">spelers</p><div class="chips">${P.map(p=>`<span>${esc(p.name)}</span>`).join("")}</div>`;
+  }else if(ph==="question"||ph==="reveal"){
+   const cnt=[0,0,0,0];P.forEach(p=>{const a=p.ans&&p.ans[G.q];if(a)cnt[a[0]]++});
+   h=`<div class="mut">Vraag ${G.q+1} van ${Q.length}</div><div class="q">${esc(q.q)}</div>
+   ${ph==="question"?`<div class="bar"><i id="bar"></i></div><div class="mut" style="margin:6px">${answered} van ${P.length} geantwoord</div>`:""}
+   <div class="grid">${q.o.map((o,i)=>`<div class="opt o${i} ${ph==="reveal"&&!(q.c===4||q.c===i)?"dim":""} ${ph==="reveal"&&(q.c===4||q.c===i)?"ok":""}"><span>${SYM[i]}</span><span style="flex:1">${esc(o)}</span>${ph==="reveal"?`<b>${cnt[i]}</b>`:""}</div>`).join("")}</div>`;
+  }else if(ph==="board"){h=`<h1>🏆 Tussenstand</h1><div class="card">${rows(board(),8)||"Nog geen spelers"}</div>`}
+  else{const b=board();h=`<h1>🎉 Eindstand</h1><div class="card">${rows(b,10)}</div><p class="big">${b[0]?"🥇 "+esc(b[0].name):""}</p>`}
+  const next={lobby:["Start quiz",()=>setG({phase:"question",q:0,startedAt:Date.now()})],question:["Toon antwoord",()=>setG({phase:"reveal"})],reveal:["Tussenstand",()=>setG({phase:"board"})],
+   board:[G.q>=Q.length-1?"Eindstand":"Volgende vraag",()=>G.q>=Q.length-1?setG({phase:"end"}):setG({phase:"question",q:G.q+1,startedAt:Date.now()})],end:["Nieuw spel",resetGame]}[ph];
+  h+=`<div class="host"><button id="main">${next[0]}</button>${ph!=="lobby"?`<button class="sec" id="end">Eindstand nu</button>`:""}
+  <span class="mut">Ga naar vraag</span><input id="jump" type="number" min="1" max="${Q.length}" value="${G.q+1}"><button class="sec" id="go">Ga</button></div>`;
+  app.innerHTML=h;$("#main").onclick=next[1];
+  if($("#end"))$("#end").onclick=()=>setG({phase:"end"});
+  $("#go").onclick=()=>{const n=Math.min(Q.length,Math.max(1,+$("#jump").value||1))-1;setG({phase:"question",q:n,startedAt:Date.now()})};
+  if(ph==="lobby"){const draw=()=>{const el=$("#qr");el.innerHTML="";try{const qr=qrcode(0,"M");qr.addData($("#url").value);qr.make();el.innerHTML=qr.createSvgTag(7)}catch(e){el.textContent=$("#url").value}};draw();$("#url").oninput=draw}
+ }else{
+  if(!me){
+   app.innerHTML=`<h1>🎄 Kerst Quiz</h1><div class="card"><p>Kies een naam om mee te doen</p><input id="nm" maxlength="16" placeholder="Jouw naam" value="${esc(myName)}"><p><button id="join">Meedoen</button></p></div>`;
+   $("#join").onclick=()=>{const n=$("#nm").value.trim();if(!n)return;myName=n;me={id:myId,name:n,ans:{},epoch:G.epoch};save();render()};return}
+  if(ph==="lobby"){app.innerHTML=`<h1>Hoi ${esc(me.name)}! 🎅</h1><p class="mut">Wacht tot de spelleider start…</p>`}
+  else if(ph==="question"){
+   const a=me.ans[G.q];
+   app.innerHTML=a?`<div class="card"><div class="big">✔</div><p>Antwoord ontvangen!</p><p class="mut">Wacht op de anderen…</p></div>`:
+   `<div class="mut">Vraag ${G.q+1}</div><div class="q">${esc(q.q)}</div><div class="bar"><i id="bar"></i></div><div class="grid" style="margin-top:12px">${q.o.map((o,i)=>`<button class="opt o${i}" data-i="${i}"><span>${SYM[i]}</span>${esc(o)}</button>`).join("")}</div>`;
+   app.querySelectorAll("button.opt").forEach(b=>b.onclick=()=>{const el=Date.now()-localStart;if(el>q.t*1000+1500)return;me.ans[G.q]=[+b.dataset.i,el];save();render()});
+  }else if(ph==="reveal"){
+   const a=me.ans[G.q],ok=a&&(q.c===4||a[0]===q.c);
+   app.innerHTML=`<div class="card"><div class="big">${!a?"⏱":ok?"🎉":"😅"}</div><h2>${!a?"Geen antwoord":ok?"Goed!":"Helaas"}</h2><p>+${pts(me,G.q)} punten</p><p class="mut">Juist: ${q.c===4?"iedereen":esc(q.o[q.c])}</p></div>`;
+  }else{
+   const b=board(),r=b.findIndex(p=>p.id===myId)+1;
+   app.innerHTML=`<h1>${ph==="end"?"🎉 Eindstand":"🏆 Tussenstand"}</h1><div class="card"><div class="big">#${r}</div><p>${total(me)} punten</p></div>${rows(b,5)}`}
+ }
+}
+function save(){if(conn&&conn.open)conn.send({t:"player",id:myId,name:me.name,ans:me.ans})}
+function resetGame(){window._r=0;PL={};G={phase:"lobby",q:0,startedAt:0,epoch:(G.epoch||1)+1};hostSave();broadcast();render()}
+setInterval(()=>{
+ const bar=$("#bar");if(!bar||G.phase!=="question")return;
+ const t=Q[G.q].t*1000,start=isHost?G.startedAt:localStart,el=Date.now()-start;
+ bar.style.width=Math.max(0,100-el/t*100)+"%";
+ if(isHost&&el>t+300&&!window._r){window._r=1;setG({phase:"reveal"})}
+},250);
+function onGame(){const k=G.q+"|"+G.startedAt;if(G.phase==="question"&&k!==lastKey){localStart=Date.now();window._r=0}lastKey=k}
+const fail=m=>{app.innerHTML="<h1>🎄 Kerst Quiz</h1><p>"+m+"</p>"};
+(function(){
+ if(!J){
+  let hid;try{hid=localStorage.getItem("kq_hid")}catch(e){}
+  if(!hid){hid="kerstquiz-"+Math.random().toString(36).slice(2,10)+Math.random().toString(36).slice(2,6);try{localStorage.setItem("kq_hid",hid)}catch(e){}}
+  try{const x=JSON.parse(localStorage.getItem("kq_host")||"null");if(x){G=x.game;PL=x.players||{}}}catch(e){}
+  if(!G.epoch)G.epoch=1;P=Object.values(PL);
+  JOINURL=location.origin+location.pathname+"?j="+hid;
+  const t=setTimeout(()=>{if(!ready)fail("Geen verbinding met de PeerJS-server. Controleer je internet.")},10000);
+  peer=new Peer(hid);
+  peer.on("open",()=>{ready=true;clearTimeout(t);render()});
+  peer.on("disconnected",()=>{try{peer.reconnect()}catch(e){}});
+  peer.on("error",e=>{if(e.type==="unavailable-id")fail("Deze quiz is al geopend in een ander tabblad of apparaat. Sluit dat eerst, wacht 30 seconden en ververs.");else if(e.type!=="peer-unavailable")console.log(e)});
+  peer.on("connection",c=>{conns.add(c);c.on("open",()=>c.send(snap()));
+   c.on("data",m=>{if(m&&m.t==="player"&&typeof m.id==="string"&&m.id.length<=40&&(PL[m.id]||Object.keys(PL).length<300)){PL[m.id]={id:m.id,name:String(m.name||"?").slice(0,16),ans:m.ans&&typeof m.ans==="object"?m.ans:{}};P=Object.values(PL);hostSave();broadcast();render()}});
+   c.on("close",()=>conns.delete(c));c.on("error",()=>conns.delete(c))});
+ }else{
+  const connect=()=>{conn=peer.connect(J,{reliable:true});
+   conn.on("open",()=>{if(me)save()});
+   conn.on("data",d=>{G=d.game;P=d.players;if(me&&me.epoch!==G.epoch)me=null;
+    const mine=P.find(p=>p.id===myId);if(mine&&!me)me={id:myId,name:mine.name,ans:mine.ans||{},epoch:G.epoch};
+    onGame();ready=true;render()});
+   conn.on("close",()=>setTimeout(connect,3000));conn.on("error",()=>{});};
+  peer=new Peer();
+  peer.on("open",connect);
+  peer.on("disconnected",()=>{try{peer.reconnect()}catch(e){}});
+  peer.on("error",e=>{if(e.type==="peer-unavailable"){if(!ready)fail("Quiz niet gevonden. Vraag de spelleider of die de quiz open heeft staan…");setTimeout(()=>{if(peer.open)connect()},3000)}});
+  setTimeout(()=>{if(!ready)fail("Verbinden duurt lang. Controleer je internet en de QR-code.")},12000);
+ }
+})();
+</script>
+</body>
+</html>
